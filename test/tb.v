@@ -28,7 +28,16 @@ module tb ();
 `endif
 
   // Replace tt_um_example with your module name:
+`ifdef GL_TEST
   tt_um_example user_project (
+`else
+  tt_um_example #(
+      .MAIN_GREEN_T(20),
+      .BRANCH_GREEN_T(12),
+      .YELLOW_T(4),
+      .ALL_RED_T(2)
+  ) user_project (
+`endif
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
